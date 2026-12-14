@@ -1,0 +1,6 @@
+res://scenes/main.tscn
+res://scenes/background.gdshader
+res://scenes/camera_2d.gd
+res://scenes/dirt_layer.gd
+res://scenes/fish.gd
+res://scenes/ocean_window.gdshader

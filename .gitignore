@@ -1,0 +1,3 @@
+# Godot 4+ specific ignores
+# .godot/ (disertakan sesuai permintaan agar bisa langsung dilanjutkan)
+/android/

@@ -1,0 +1,169 @@
+[gd_scene format=3 uid="uid://itnbbv7jgdao"]
+
+[ext_resource type="Texture2D" uid="uid://it4pu7eaj3b5" path="res://Equipments/4X/Cabinet_Two_Floor_Double4X.png" id="3_tipki"]
+[ext_resource type="Texture2D" uid="uid://c8dar1xqrlr7v" path="res://Equipments/4X/Fridge_Old_Magnets4X.png" id="4_85g3d"]
+[ext_resource type="Texture2D" uid="uid://drd2f4fvy4vll" path="res://Equipments/4X/Oven_Close4X.png" id="5_choun"]
+[ext_resource type="Texture2D" uid="uid://dv3rh5au5jwgl" path="res://Equipments/4X/Cabinet_Two_Wall_Double4X.png" id="6_o6xl0"]
+[ext_resource type="Texture2D" uid="uid://b54kat3xhckmx" path="res://Equipments/4X/Cabinet_Two_Shelf4X.png" id="7_tipki"]
+[ext_resource type="Shader" uid="uid://bfxjnl0hypr1o" path="res://scenes/background.gdshader" id="8_85g3d"]
+[ext_resource type="Texture2D" uid="uid://djtujfmn33nnk" path="res://Equipments/4X/frameaq.png" id="10_choun"]
+[ext_resource type="Script" uid="uid://gms00m51uojv" path="res://scenes/camera_2d.gd" id="11_cam2d"]
+[ext_resource type="Shader" uid="uid://c8w38qx8usn1e" path="res://scenes/dirt.gdshader" id="12_dirt_shader"]
+[ext_resource type="Script" uid="uid://bey8k28ij7pr4" path="res://scenes/dirt_layer.gd" id="13_dirt_script"]
+[ext_resource type="Texture2D" uid="uid://b01kb51h3pfgp" path="res://assets/sponge.png" id="14_sponge"]
+[ext_resource type="Script" uid="uid://df1rn537x3aow" path="res://scenes/fish_spawner.gd" id="15_fish_spawner"]
+[ext_resource type="Shader" uid="uid://rewalyjr85xm" path="res://scenes/ocean_wave.gdshader" id="16_ocean_shader"]
+[ext_resource type="Script" uid="uid://d4m0mlioxruf1" path="res://scenes/ocean_window.gd" id="17_ocean_script"]
+[ext_resource type="Texture2D" uid="uid://dkjxj32wbfxuc" path="res://Equipments/stage1.png" id="18_stage1"]
+[ext_resource type="Texture2D" uid="uid://cq53b8dje45km" path="res://Equipments/stage2.png" id="19_stage2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ocean"]
+shader = ExtResource("16_ocean_shader")
+shader_parameter/wave_speed = 1.4
+shader_parameter/wave_x_amp = 0.006
+shader_parameter/wave_y_amp = 0.012
+shader_parameter/wave_x_freq = 10.0
+shader_parameter/wave_y_freq = 14.0
+shader_parameter/scroll_speed = 0.0
+shader_parameter/shimmer_strength = 0.05
+shader_parameter/next_texture = ExtResource("19_stage2")
+shader_parameter/blend = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eb6dy"]
+shader = ExtResource("8_85g3d")
+shader_parameter/top_color = Color(0.51, 0.68, 0.71, 1)
+shader_parameter/bottom_color = Color(0.24, 0.4, 0.45, 1)
+shader_parameter/layers = 6
+shader_parameter/wave_speed = 0.5
+shader_parameter/wave_amplitude = 0.015
+shader_parameter/wave_frequency = 7.0
+shader_parameter/edge_softness = 1.5
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_dirt"]
+noise_type = 3
+frequency = 0.06
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_dirt"]
+width = 171
+height = 90
+noise = SubResource("FastNoiseLite_dirt")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dirt"]
+shader = ExtResource("12_dirt_shader")
+shader_parameter/noise = SubResource("NoiseTexture2D_dirt")
+shader_parameter/dirt_color = Color(0.28, 0.38, 0.18, 0.88)
+shader_parameter/dirt_threshold = 0.22
+
+[node name="Node2D" type="Node2D" unique_id=565536702]
+
+[node name="OceanWindow" type="Control" parent="." unique_id=652985497]
+z_index = -2
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = 355.0
+offset_top = 85.0
+offset_right = 635.0
+offset_bottom = 260.0
+script = ExtResource("17_ocean_script")
+
+[node name="SkyBg" type="ColorRect" parent="OceanWindow" unique_id=1912590555]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.68, 0.88, 0.96, 1)
+
+[node name="OceanRect" type="TextureRect" parent="OceanWindow" unique_id=2054962473]
+texture_filter = 1
+material = SubResource("ShaderMaterial_ocean")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -99.0
+offset_top = -60.0
+offset_right = 350.0
+offset_bottom = 171.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("18_stage1")
+expand_mode = 1
+
+[node name="floor" type="Node2D" parent="." unique_id=59235169]
+
+[node name="Cabinet2" type="Sprite2D" parent="floor" unique_id=39248921]
+position = Vector2(180, 597.99994)
+scale = Vector2(1.72, 1.684)
+texture = ExtResource("3_tipki")
+
+[node name="Oven" type="Sprite2D" parent="floor" unique_id=430578381]
+position = Vector2(498.99994, 578)
+scale = Vector2(1.72, 1.684)
+texture = ExtResource("5_choun")
+
+[node name="cabinet" type="Sprite2D" parent="floor" unique_id=1846263973]
+position = Vector2(794, 597)
+scale = Vector2(1.7, 1.7)
+texture = ExtResource("3_tipki")
+
+[node name="Fridge" type="Sprite2D" parent="floor" unique_id=628963818]
+position = Vector2(1097.9999, 461)
+scale = Vector2(1.7, 1.7)
+texture = ExtResource("4_85g3d")
+
+[node name="FrameAquarium" type="Sprite2D" parent="floor" unique_id=1033951901]
+position = Vector2(180.00003, 393.00003)
+scale = Vector2(1.7, 1.7)
+texture = ExtResource("10_choun")
+
+[node name="Aquarium" type="ColorRect" parent="floor" unique_id=2072118765]
+z_index = -1
+material = SubResource("ShaderMaterial_eb6dy")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 35.0
+offset_top = 317.00003
+offset_right = 205.58826
+offset_bottom = 407.00003
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.7, 1.7)
+
+[node name="FishLayer" type="Node2D" parent="floor/Aquarium" unique_id=619688180]
+script = ExtResource("15_fish_spawner")
+
+[node name="DirtLayer" type="ColorRect" parent="floor/Aquarium" unique_id=293500317]
+material = SubResource("ShaderMaterial_dirt")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("13_dirt_script")
+
+[node name="CabinetTwoWallDouble4x" type="Sprite2D" parent="." unique_id=1794891667]
+position = Vector2(788.99994, 158.99998)
+scale = Vector2(1.7, 1.7)
+texture = ExtResource("6_o6xl0")
+
+[node name="CabinetTwoShelf4x" type="Sprite2D" parent="." unique_id=2123930291]
+position = Vector2(178, 236)
+scale = Vector2(1.7, 1.7)
+texture = ExtResource("7_tipki")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=228794434]
+anchor_mode = 0
+script = ExtResource("11_cam2d")
+
+[node name="SpongeCursor" type="Sprite2D" parent="." unique_id=1715433605]
+visible = false
+z_index = 10
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("14_sponge")
